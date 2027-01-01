@@ -378,7 +378,7 @@ public class LibraryViewModel : ViewModelBase
     public ReactiveCommand<Unit, Unit> ExitGame { get; set; }
 
 
-    [Reactive] public SourceCache<Game, string> Games { get; } = new(v => v.Id);
+    [Reactive] public SourceCache<Game, string> Games { get; set; } = new(v => v.Id);
     public ObservableCollection<Game> GamesList { get; } = new();
 
 #pragma warning restore CA1822 // Mark members as static
