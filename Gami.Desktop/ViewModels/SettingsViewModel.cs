@@ -18,12 +18,10 @@ public class SettingsViewModel : ViewModelBase
         {
             await Settings.SaveAsync();
             SettingsChanged(Settings);
-            
+
             ((MainViewModel)WindowUtil.GetMainWindow().DataContext).Settings = Settings;
             Console.WriteLine(WindowUtil.GetMainWindow().DataContext?.ToString());
         });
-        
-        
     }
 
     [Reactive] public MySettings Settings { get; set; } = MySettings.Load();

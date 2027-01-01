@@ -1,4 +1,3 @@
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -10,17 +9,17 @@ namespace Gami.Desktop.Views;
 
 public partial class MainView : UserControl
 {
+    public MainView()
+    {
+        InitializeComponent();
+    }
+
     private Window Window => (Window)Parent!;
 
     private WindowState WindowState
     {
         get => Window.WindowState;
         set => Window.WindowState = value;
-    }
-
-    public MainView()
-    {
-        InitializeComponent();
     }
 
     private void InputElement_OnPointerPressed(object? sender, PointerPressedEventArgs e)
@@ -35,12 +34,18 @@ public partial class MainView : UserControl
         (DataContext as MainViewModel)!.CurrPath = ((Route)e.SelectedItem).Path;
     }
 
-    private void Minimize(object? sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+    private void Minimize(object? sender, RoutedEventArgs e)
+    {
+        WindowState = WindowState.Minimized;
+    }
 
     private void Maximize(object? sender, RoutedEventArgs e)
     {
         WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
     }
 
-    private void Close(object? sender, RoutedEventArgs e) => Window.Close();
+    private void Close(object? sender, RoutedEventArgs e)
+    {
+        Window.Close();
+    }
 }

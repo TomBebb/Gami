@@ -241,7 +241,10 @@ public static class DbOps
         }
     }
 
-    public static ValueTask ScanLibrary(string key) => ScanLibrary(GamiAddons.ScannersByName[key]);
+    public static ValueTask ScanLibrary(string key)
+    {
+        return ScanLibrary(GamiAddons.ScannersByName[key]);
+    }
 
     public static async ValueTask ScanLibrary(IGameLibraryScanner scanner)
     {

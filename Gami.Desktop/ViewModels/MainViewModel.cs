@@ -71,7 +71,7 @@ public class MainViewModel : ViewModelBase
         this.WhenAnyValue(v => v.Settings).Subscribe(settings =>
         {
             var routes = baseRoutes;
-           if (settings.Achievements.ShowAchievements)
+            if (settings.Achievements.ShowAchievements)
                 routes = routes.Add(
                     new Route("achievements", "Achievements", _ => new AchievementsViewModel(), "List installed games",
                         FASymbol.Alert));
@@ -84,8 +84,8 @@ public class MainViewModel : ViewModelBase
     }
 
     [Reactive] public MySettings Settings { get; set; } = MySettings.Load();
-    
-    [Reactive] public ImmutableList<Route> Routes { get; set; } 
+
+    [Reactive] public ImmutableList<Route> Routes { get; set; }
 
     public List<Route> FooterRoutes { get; } =
     [

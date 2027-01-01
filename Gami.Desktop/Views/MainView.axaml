@@ -58,18 +58,18 @@
             </Button>
         </StackPanel>
         <fa:FANavigationView Grid.Row="1" Grid.ColumnSpan="2" Grid.Column="0"
-                           SelectedItem="{Binding CurrRoute}"
-                           PaneDisplayMode="Left"
-                           SelectionChanged="NavigationView_OnSelectionChanged"
-                           IsSettingsVisible="False"
-                           Content="{Binding CurrView}"
-                           MenuItemsSource="{Binding Routes}"
-                           FooterMenuItemsSource="{Binding FooterRoutes}">
+                             SelectedItem="{Binding CurrRoute}"
+                             PaneDisplayMode="Left"
+                             SelectionChanged="NavigationView_OnSelectionChanged"
+                             IsSettingsVisible="False"
+                             Content="{Binding CurrView}"
+                             MenuItemsSource="{Binding Routes}"
+                             FooterMenuItemsSource="{Binding FooterRoutes}">
 
             <fa:FANavigationView.MenuItemTemplate>
                 <DataTemplate DataType="{x:Type viewModels:Route}">
                     <fa:FANavigationViewItem Content="{Binding Name}" IconSource="{Binding Icon}"
-                                           ToolTip.Tip="{Binding Tooltip}" />
+                                             ToolTip.Tip="{Binding Tooltip}" />
 
                 </DataTemplate>
             </fa:FANavigationView.MenuItemTemplate>

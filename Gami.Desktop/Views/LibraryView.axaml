@@ -33,7 +33,8 @@
 
                         <ListBox.ItemTemplate>
                             <DataTemplate DataType="models:Game">
-                                <Grid Background="Transparent" VerticalAlignment="Stretch" ColumnDefinitions="*, 10*,Auto, Auto">
+                                <Grid Background="Transparent" VerticalAlignment="Stretch"
+                                      ColumnDefinitions="*, 10*,Auto, Auto">
                                     <Grid.ContextFlyout>
 
                                         <fa:FAMenuFlyout>
@@ -91,35 +92,35 @@
                   IsVisible="{Binding SelectedGame, 
                        Converter={x:Static ObjectConverters.IsNotNull}}">
                 <fa:FACommandBar HorizontalAlignment="Stretch"
-                               DefaultLabelPosition="Right">
+                                 DefaultLabelPosition="Right">
                     <fa:FACommandBar.PrimaryCommands>
                         <fa:FACommandBarButton IconSource="Stop"
-                                             IsVisible="{Binding IsPlayingSelected}"
-                                             Command="{Binding ExitGame}"
-                                             Label="Stop" />
+                                               IsVisible="{Binding IsPlayingSelected}"
+                                               Command="{Binding ExitGame}"
+                                               Label="Stop" />
                         <fa:FACommandBarButton IconSource="Play"
-                                             IsVisible="{Binding SelectedGame.Installed, FallbackValue=False}"
-                                             Command="{Binding PlayGame}"
-                                             CommandParameter="{Binding SelectedGame}"
-                                             Label="Play" />
+                                               IsVisible="{Binding SelectedGame.Installed, FallbackValue=False}"
+                                               Command="{Binding PlayGame}"
+                                               CommandParameter="{Binding SelectedGame}"
+                                               Label="Play" />
                         <fa:FACommandBarButton IconSource="Add"
-                                             Background="LightGreen"
-                                             IsVisible="{Binding !SelectedGame.Installed}"
-                                             Command="{Binding InstallGame}"
-                                             CommandParameter="{Binding SelectedGame}"
-                                             Label="Install" />
+                                               Background="LightGreen"
+                                               IsVisible="{Binding !SelectedGame.Installed}"
+                                               Command="{Binding InstallGame}"
+                                               CommandParameter="{Binding SelectedGame}"
+                                               Label="Install" />
                         <fa:FACommandBarButton IconSource="Delete"
-                                             Background="Orange"
-                                             HotKey="Delete"
-                                             IsVisible="{Binding SelectedGame.Installed, FallbackValue=False}"
-                                             Command="{Binding UninstallGame}"
-                                             CommandParameter="{Binding SelectedGame}"
-                                             Label="Uninstall" />
+                                               Background="Orange"
+                                               HotKey="Delete"
+                                               IsVisible="{Binding SelectedGame.Installed, FallbackValue=False}"
+                                               Command="{Binding UninstallGame}"
+                                               CommandParameter="{Binding SelectedGame}"
+                                               Label="Uninstall" />
                         <fa:FACommandBarButton IconSource="Edit"
-                                             Background="LightBlue"
-                                             Command="{Binding EditGame}"
-                                             CommandParameter="{Binding SelectedGame}"
-                                             Label="Edit" />
+                                               Background="LightBlue"
+                                               Command="{Binding EditGame}"
+                                               CommandParameter="{Binding SelectedGame}"
+                                               Label="Edit" />
 
                     </fa:FACommandBar.PrimaryCommands>
                 </fa:FACommandBar>

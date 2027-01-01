@@ -27,7 +27,6 @@ using ReactiveUI;
 using ReactiveUI.Fody.Helpers;
 using Serilog;
 
-
 namespace Gami.Desktop.ViewModels;
 
 public class LibraryViewModel : ViewModelBase
@@ -35,13 +34,6 @@ public class LibraryViewModel : ViewModelBase
     private static readonly TimeSpan CheckInstallInterval = TimeSpan.FromSeconds(10);
     private static readonly TimeSpan LookupProcessInterval = TimeSpan.FromSeconds(5);
     private static readonly TimeSpan LookupProcessTimeout = TimeSpan.FromMinutes(2);
-
-    private void UpdateViewGame(Game game)
-    {
-        var selectedGame = SelectedGame;
-        Games.Edit(gs => gs.AddOrUpdate(game));
-        SelectedGame = selectedGame;
-    }
 
     public LibraryViewModel()
     {
@@ -68,7 +60,7 @@ public class LibraryViewModel : ViewModelBase
 
         Games.Connect()
             .Filter(filterFuncObs)
-            .SortAndBind(_gamesList, mappedSorter)
+            .SortAndBind(GamesList, mappedSorter)
             .Subscribe();
         DeleteGame = ReactiveCommand.CreateFromTask(async (Game game) =>
         {
@@ -265,6 +257,13 @@ public class LibraryViewModel : ViewModelBase
 
     [Reactive] public int SortFieldIndex { get; set; }
 
+    private void UpdateViewGame(Game game)
+    {
+        var selectedGame = SelectedGame;
+        Games.Edit(gs => gs.AddOrUpdate(game));
+        SelectedGame = selectedGame;
+    }
+
     private async ValueTask Refresh(string key)
     {
         var settings = await MySettings.LoadAsync();
@@ -320,10 +319,7 @@ public class LibraryViewModel : ViewModelBase
                 }
             }
 
-            if (settings.Achievements.FetchAchievements)
-            {
-                await DbOps.ScanAchievementsProgress(settings.Achievements);
-            }
+            if (settings.Achievements.FetchAchievements) await DbOps.ScanAchievementsProgress(settings.Achievements);
 
             Dispatcher.UIThread.Post(() => { dialog.Hide(FATaskDialogStandardResult.OK); });
         };
@@ -382,9 +378,8 @@ public class LibraryViewModel : ViewModelBase
     public ReactiveCommand<Unit, Unit> ExitGame { get; set; }
 
 
-    [Reactive] public SourceCache<Game, string> Games { get; private set; } = new(v => v.Id);
-    private readonly ObservableCollection<Game> _gamesList = new();
-    public ObservableCollection<Game> GamesList => _gamesList;
+    [Reactive] public SourceCache<Game, string> Games { get; } = new(v => v.Id);
+    public ObservableCollection<Game> GamesList { get; } = new();
 
 #pragma warning restore CA1822 // Mark members as static
 }

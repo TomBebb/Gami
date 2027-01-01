@@ -1,4 +1,3 @@
-using Avalonia.Controls;
 using FluentAvalonia.UI.Windowing;
 
 namespace Gami.Desktop.Views;
@@ -9,6 +8,6 @@ public partial class MainWindow : FAAppWindow
     {
         InitializeComponent();
         TitleBar.ExtendsContentIntoTitleBar = true;
-            //TitleBar.TitleBarHitTestType = TitleBarHitTestType.Complex; 
+        //TitleBar.TitleBarHitTestType = TitleBarHitTestType.Complex; 
     }
 }

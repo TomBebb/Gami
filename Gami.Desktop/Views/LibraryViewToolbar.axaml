@@ -44,7 +44,7 @@
                         <DataTemplate DataType="addons:AddonConfig">
                             <!-- ReSharper disable once Xaml.PossibleNullReferenceException -->
                             <fa:FAMenuFlyoutItem Text="{Binding Name   }" CommandParameter="{Binding Key}"
-                                               Command="{Binding #View.((viewModels:LibraryViewModel)DataContext).RefreshGame }" />
+                                                 Command="{Binding #View.((viewModels:LibraryViewModel)DataContext).RefreshGame }" />
                         </DataTemplate>
                     </fa:FAMenuFlyout.ItemTemplate>
                 </fa:FAMenuFlyout>

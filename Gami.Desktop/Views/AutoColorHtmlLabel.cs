@@ -8,10 +8,20 @@ using TheArtOfDev.HtmlRenderer.Avalonia;
 
 namespace Gami.Desktop.Views;
 
-public sealed class AutoColorHtmlLabel: UserControl
+public sealed class AutoColorHtmlLabel : UserControl
 {
     public static readonly AvaloniaProperty<string> TextProperty =
         AvaloniaProperty.Register<AutoColorHtmlLabel, string>(nameof(Text), "");
+
+    private readonly HtmlLabel _htmlLabel = new() { Text = "<div>Hello World!</div>" };
+
+    public AutoColorHtmlLabel()
+    {
+        Content = _htmlLabel;
+        UpdateInner();
+        Application.Current!.WhenAnyValue(v => v.ActualThemeVariant).Subscribe(_ => UpdateInner());
+    }
+
     [Content]
     public string Text
     {
@@ -19,7 +29,11 @@ public sealed class AutoColorHtmlLabel: UserControl
         set => SetValue(TextProperty, value);
     }
 
-    private readonly HtmlLabel _htmlLabel = new(){Text = "<div>Hello World!</div>"};
+    private string HtmlContent
+    {
+        get => _htmlLabel.Text;
+        set => _htmlLabel.Text = value;
+    }
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
@@ -28,21 +42,9 @@ public sealed class AutoColorHtmlLabel: UserControl
             UpdateInner();
     }
 
-    private string HtmlContent
-    {
-        get => _htmlLabel.Text;
-        set => _htmlLabel.Text = value;
-    }
-    public AutoColorHtmlLabel()
-    {
-        Content = _htmlLabel;
-        UpdateInner();
-        Application.Current!.WhenAnyValue(v =>v.ActualThemeVariant).Subscribe((_) => UpdateInner());
-    }
-    
     private void UpdateInner()
     {
         var theme = Application.Current!.ActualThemeVariant;
-        HtmlContent = theme == ThemeVariant.Dark ?  $"<div style=\"color: white\">{Text}</div>": Text;
+        HtmlContent = theme == ThemeVariant.Dark ? $"<div style=\"color: white\">{Text}</div>" : Text;
     }
 }
