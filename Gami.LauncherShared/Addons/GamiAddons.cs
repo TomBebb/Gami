@@ -162,7 +162,7 @@ public static class GamiAddons
 
 
         var text = new StreamReader(configStream).ReadToEnd();
-        var model = Toml.ToModel(text);
+        var model = TomlSerializer.Deserialize<TomlTable>(text);
         var settings = model.TryGetValue("settings", out var data) ? (TomlTableArray)data : [];
         return new AddonConfig
         {
