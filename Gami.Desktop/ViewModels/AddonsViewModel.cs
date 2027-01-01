@@ -51,7 +51,7 @@ public sealed class AddonsViewModel : ViewModelBase
                 MinHeight = 200
             };
             webview.LoadStart += (_, ev) => CurrentUrl = ev.Frame.Url;
-            var dialog = new ContentDialog
+            var dialog = new FAContentDialog
             {
                 Title = "Authenticate",
                 Content = webview,
@@ -68,7 +68,7 @@ public sealed class AddonsViewModel : ViewModelBase
             {
                 Log.Debug("weebbview URL changed: {Url}", v);
                 if (v == null || Auth == null) return;
-                if (await Auth!.CurrUrlChange(v)) dialog.Hide(ContentDialogResult.Primary);
+                if (await Auth!.CurrUrlChange(v)) dialog.Hide(FAContentDialogResult.Primary);
             }
         });
     }

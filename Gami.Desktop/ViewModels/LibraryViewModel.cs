@@ -72,7 +72,7 @@ public class LibraryViewModel : ViewModelBase
             .Subscribe();
         DeleteGame = ReactiveCommand.CreateFromTask(async (Game game) =>
         {
-            var dialog = new ContentDialog
+            var dialog = new FAContentDialog
             {
                 Title = "Confirm Game Removal",
                 CloseButtonText = "No",
@@ -209,7 +209,7 @@ public class LibraryViewModel : ViewModelBase
 
                 UpdateViewGame(game);
             });
-            var dialog = new ContentDialog
+            var dialog = new FAContentDialog
             {
                 Title = "Edit game",
                 PrimaryButtonText = "Save",
@@ -269,7 +269,7 @@ public class LibraryViewModel : ViewModelBase
     {
         var settings = await MySettings.LoadAsync();
         Log.Information("Refresh: {Name}", key);
-        var dialog = new TaskDialog
+        var dialog = new FATaskDialog
         {
             Title = "Syncing Library",
 
@@ -302,7 +302,7 @@ public class LibraryViewModel : ViewModelBase
             }
             else
             {
-                dialog.SetProgressBarState(0f, TaskDialogProgressState.Indeterminate);
+                dialog.SetProgressBarState(0f, FATaskDialogProgressState.Indeterminate);
                 await DbOps.ScanLibrary(key);
 
                 if (settings.Achievements.FetchAchievements &&
@@ -325,7 +325,7 @@ public class LibraryViewModel : ViewModelBase
                 await DbOps.ScanAchievementsProgress(settings.Achievements);
             }
 
-            Dispatcher.UIThread.Post(() => { dialog.Hide(TaskDialogStandardResult.OK); });
+            Dispatcher.UIThread.Post(() => { dialog.Hide(FATaskDialogStandardResult.OK); });
         };
 
         await dialog.ShowAsync();
@@ -334,7 +334,7 @@ public class LibraryViewModel : ViewModelBase
 
         void OnProgress(float progress)
         {
-            dialog.SetProgressBarState(progress * 100f, TaskDialogProgressState.Normal);
+            dialog.SetProgressBarState(progress * 100f, FATaskDialogProgressState.Normal);
         }
     }
 

@@ -15,10 +15,10 @@ public class InstallStatusToIconConv : IValueConverter
 
         return status switch
         {
-            GameInstallStatus.Installing => Symbol.Rotate,
-            GameInstallStatus.Queued => Symbol.Rotate,
-            GameInstallStatus.Installed => Symbol.Checkmark,
-            GameInstallStatus.InLibrary => Symbol.Clear,
+            GameInstallStatus.Installing => FASymbol.Rotate,
+            GameInstallStatus.Queued => FASymbol.Rotate,
+            GameInstallStatus.Installed => FASymbol.Checkmark,
+            GameInstallStatus.InLibrary => FASymbol.Clear,
             _ => throw new ArgumentOutOfRangeException(nameof(value))
         };
     }

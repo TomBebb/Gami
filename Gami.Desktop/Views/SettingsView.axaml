@@ -98,7 +98,7 @@
                 Background="LightGreen">
             <StackPanel Orientation="Horizontal">
 
-                <controls:SymbolIcon Symbol="Save" />
+                <controls:FASymbolIcon Symbol="Save" />
                 <Label>Save</Label>
             </StackPanel>
         </Button>

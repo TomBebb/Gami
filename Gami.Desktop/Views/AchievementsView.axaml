@@ -38,8 +38,8 @@
                 <Label VerticalAlignment="Center">Sort: </Label>
                 <Button Command="{Binding ToggleSortDir}">
                     <StackPanel>
-                        <controls:SymbolIcon IsVisible="{Binding SortAscending}" Symbol="ChevronUp" />
-                        <controls:SymbolIcon IsVisible="{Binding !SortAscending}" Symbol="ChevronDown" />
+                        <controls:FASymbolIcon IsVisible="{Binding SortAscending}" Symbol="ChevronUp" />
+                        <controls:FASymbolIcon IsVisible="{Binding !SortAscending}" Symbol="ChevronDown" />
                     </StackPanel>
                 </Button>
                 <ComboBox ItemsSource="{Binding SortOptions}" SelectedIndex="{Binding Sort}">

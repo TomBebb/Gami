@@ -3,13 +3,12 @@ using FluentAvalonia.UI.Windowing;
 
 namespace Gami.Desktop.Views;
 
-public partial class MainWindow : AppWindow
+public partial class MainWindow : FAAppWindow
 {
     public MainWindow()
     {
         InitializeComponent();
         TitleBar.ExtendsContentIntoTitleBar = true;
-        TitleBar.TitleBarHitTestType = TitleBarHitTestType.Complex; 
-        
+            //TitleBar.TitleBarHitTestType = TitleBarHitTestType.Complex; 
     }
 }

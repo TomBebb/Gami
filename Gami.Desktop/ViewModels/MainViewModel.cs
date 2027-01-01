@@ -17,14 +17,14 @@ public sealed record Route(
     string Name,
     Func<string, ViewModelBase> ViewModelFactory,
     string Tooltip = "",
-    Symbol? Icon = null);
+    FASymbol? Icon = null);
 
 public class MainViewModel : ViewModelBase
 {
     public MainViewModel()
     {
         var baseRoutes = ImmutableList<Route>.Empty.Add(
-            new Route("library", "Library", _ => new LibraryViewModel(), "List installed games", Symbol.Library)
+            new Route("library", "Library", _ => new LibraryViewModel(), "List installed games", FASymbol.Library)
         );
 
         Routes = baseRoutes;
@@ -74,7 +74,7 @@ public class MainViewModel : ViewModelBase
            if (settings.Achievements.ShowAchievements)
                 routes = routes.Add(
                     new Route("achievements", "Achievements", _ => new AchievementsViewModel(), "List installed games",
-                        Symbol.Alert));
+                        FASymbol.Alert));
             Routes = routes;
             RouteDictionary = Routes.Concat(FooterRoutes).ToImmutableDictionary(v => v.Path);
         });
@@ -89,8 +89,8 @@ public class MainViewModel : ViewModelBase
 
     public List<Route> FooterRoutes { get; } =
     [
-        new("addons", "Add-ons", _ => new AddonsViewModel(), "Manage add-ons", Symbol.Admin),
-        new("settings", "Settings", _ => new SettingsViewModel(), "List games", Symbol.Settings)
+        new("addons", "Add-ons", _ => new AddonsViewModel(), "Manage add-ons", FASymbol.Admin),
+        new("settings", "Settings", _ => new SettingsViewModel(), "List games", FASymbol.Settings)
     ];
 
     private ImmutableDictionary<string, Route> RouteDictionary { get; set; }

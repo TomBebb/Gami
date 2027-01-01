@@ -37,31 +37,31 @@
                                     <Grid.ContextFlyout>
 
                                         <fa:FAMenuFlyout>
-                                            <fa:MenuFlyoutItem
+                                            <fa:FAMenuFlyoutItem
                                                 IsVisible="{Binding Installed}"
                                                 Text="Play"
                                                 IconSource="Play"
                                                 Command="{Binding #View.((viewModels:LibraryViewModel)DataContext).PlayGame }"
                                                 CommandParameter="{Binding }" />
 
-                                            <fa:MenuFlyoutItem
+                                            <fa:FAMenuFlyoutItem
                                                 IsVisible="{Binding !Installed}"
                                                 Text="Install"
                                                 IconSource="Add"
                                                 Command="{Binding #View.((viewModels:LibraryViewModel)DataContext).InstallGame }"
                                                 CommandParameter="{Binding }" />
-                                            <fa:MenuFlyoutItem
+                                            <fa:FAMenuFlyoutItem
                                                 IsVisible="{Binding Installed}"
                                                 Text="Uninstall"
                                                 Command="{Binding #View.((viewModels:LibraryViewModel)DataContext).UninstallGame }"
                                                 CommandParameter="{Binding }">
 
-                                                <fa:MenuFlyoutItem.IconSource>
-                                                    <fa:SymbolIconSource Symbol="Delete" />
-                                                </fa:MenuFlyoutItem.IconSource>
-                                            </fa:MenuFlyoutItem>
+                                                <fa:FAMenuFlyoutItem.IconSource>
+                                                    <fa:FASymbolIconSource Symbol="Delete" />
+                                                </fa:FAMenuFlyoutItem.IconSource>
+                                            </fa:FAMenuFlyoutItem>
 
-                                            <fa:MenuFlyoutItem
+                                            <fa:FAMenuFlyoutItem
                                                 Text="Edit"
                                                 IconSource="Edit"
                                                 Command="{Binding #View.((viewModels:LibraryViewModel)DataContext).EditGame }"
@@ -75,7 +75,7 @@
                                     <Label Grid.Column="1"
                                            VerticalAlignment="Center"
                                            Content="{Binding Name}" />
-                                    <fa:SymbolIcon
+                                    <fa:FASymbolIcon
                                         Symbol="{Binding InstallStatus, Converter={StaticResource InstallStatusToIconConv}}"
                                         Grid.Column="2" />
                                 </Grid>
@@ -90,39 +90,39 @@
                   RowDefinitions="Auto,*"
                   IsVisible="{Binding SelectedGame, 
                        Converter={x:Static ObjectConverters.IsNotNull}}">
-                <fa:CommandBar HorizontalAlignment="Stretch"
+                <fa:FACommandBar HorizontalAlignment="Stretch"
                                DefaultLabelPosition="Right">
-                    <fa:CommandBar.PrimaryCommands>
-                        <fa:CommandBarButton IconSource="Stop"
+                    <fa:FACommandBar.PrimaryCommands>
+                        <fa:FACommandBarButton IconSource="Stop"
                                              IsVisible="{Binding IsPlayingSelected}"
                                              Command="{Binding ExitGame}"
                                              Label="Stop" />
-                        <fa:CommandBarButton IconSource="Play"
+                        <fa:FACommandBarButton IconSource="Play"
                                              IsVisible="{Binding SelectedGame.Installed, FallbackValue=False}"
                                              Command="{Binding PlayGame}"
                                              CommandParameter="{Binding SelectedGame}"
                                              Label="Play" />
-                        <fa:CommandBarButton IconSource="Add"
+                        <fa:FACommandBarButton IconSource="Add"
                                              Background="LightGreen"
                                              IsVisible="{Binding !SelectedGame.Installed}"
                                              Command="{Binding InstallGame}"
                                              CommandParameter="{Binding SelectedGame}"
                                              Label="Install" />
-                        <fa:CommandBarButton IconSource="Delete"
+                        <fa:FACommandBarButton IconSource="Delete"
                                              Background="Orange"
                                              HotKey="Delete"
                                              IsVisible="{Binding SelectedGame.Installed, FallbackValue=False}"
                                              Command="{Binding UninstallGame}"
                                              CommandParameter="{Binding SelectedGame}"
                                              Label="Uninstall" />
-                        <fa:CommandBarButton IconSource="Edit"
+                        <fa:FACommandBarButton IconSource="Edit"
                                              Background="LightBlue"
                                              Command="{Binding EditGame}"
                                              CommandParameter="{Binding SelectedGame}"
                                              Label="Edit" />
 
-                    </fa:CommandBar.PrimaryCommands>
-                </fa:CommandBar>
+                    </fa:FACommandBar.PrimaryCommands>
+                </fa:FACommandBar>
 
                 <views:GameDetails Grid.Row="1" DataContext="{Binding SelectedGame}" />
             </Grid>

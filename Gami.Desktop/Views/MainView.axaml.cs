@@ -29,7 +29,7 @@ public partial class MainView : UserControl
             Window.BeginMoveDrag(e);
     }
 
-    private void NavigationView_OnSelectionChanged(object? sender, NavigationViewSelectionChangedEventArgs e)
+    private void NavigationView_OnSelectionChanged(object? sender, FANavigationViewSelectionChangedEventArgs e)
     {
         Log.Debug("NavigationView_OnSelectionChanged: {Selection}", e.SelectedItem);
         (DataContext as MainViewModel)!.CurrPath = ((Route)e.SelectedItem).Path;

@@ -33,11 +33,11 @@ public class AchievementsViewModel : ViewModelBase
         this.WhenAnyValue(v => v.SortDirection).Subscribe(_ => { ReloadAchievements(); });
         ToggleSortDir = ReactiveCommand.Create(() =>
         {
-            SortDirection = SortDirection == SortDirection.Ascending
-                ? SortDirection.Descending
-                : SortDirection.Ascending;
+            SortDirection = SortDirection == FASortDirection.Ascending
+                ? FASortDirection.Descending
+                : FASortDirection.Ascending;
         });
-        this.WhenAnyValue(v => v.SortDirection).Subscribe(dir => { SortAscending = dir == SortDirection.Ascending; });
+        this.WhenAnyValue(v => v.SortDirection).Subscribe(dir => { SortAscending = dir == FASortDirection.Ascending; });
     }
 
     [Reactive] public ImmutableArray<Game> Games { get; set; }
@@ -45,7 +45,7 @@ public class AchievementsViewModel : ViewModelBase
     [Reactive] public AchievementsFilter Filter { get; set; } = AchievementsFilter.None;
     [Reactive] public AchievementSort Sort { get; set; } = AchievementSort.UnlockTime;
 
-    [Reactive] public SortDirection SortDirection { get; set; } = SortDirection.Descending;
+    [Reactive] public FASortDirection SortDirection { get; set; } = FASortDirection.Descending;
     [Reactive] public bool SortAscending { get; set; }
 
     public string[] FilterOptions { get; set; } =
@@ -84,21 +84,21 @@ public class AchievementsViewModel : ViewModelBase
 
         achievementsQuery = (Sort, SortDirection) switch
         {
-            (AchievementSort.Name, SortDirection.Ascending) => achievementsQuery.OrderBy(a => a.Name),
-            (AchievementSort.Name, SortDirection.Descending) => achievementsQuery.OrderByDescending(a =>
+            (AchievementSort.Name, FASortDirection.Ascending) => achievementsQuery.OrderBy(a => a.Name),
+            (AchievementSort.Name, FASortDirection.Descending) => achievementsQuery.OrderByDescending(a =>
                 a.Name),
-            (AchievementSort.GlobalProgress, SortDirection.Ascending) => achievementsQuery.OrderBy(a =>
+            (AchievementSort.GlobalProgress, FASortDirection.Ascending) => achievementsQuery.OrderBy(a =>
                 a.GlobalPercent),
-            (AchievementSort.GlobalProgress, SortDirection.Descending) => achievementsQuery.OrderByDescending(a =>
+            (AchievementSort.GlobalProgress, FASortDirection.Descending) => achievementsQuery.OrderByDescending(a =>
                 a.GlobalPercent),
 
-            (AchievementSort.UnlockTime, SortDirection.Ascending) => achievementsQuery.OrderBy(a =>
+            (AchievementSort.UnlockTime, FASortDirection.Ascending) => achievementsQuery.OrderBy(a =>
                 a.Progress == null ? DateTime.UnixEpoch : a.Progress.UnlockTime),
-            (AchievementSort.UnlockTime, SortDirection.Descending) => achievementsQuery.OrderByDescending(a =>
+            (AchievementSort.UnlockTime, FASortDirection.Descending) => achievementsQuery.OrderByDescending(a =>
                 a.Progress == null ? DateTime.UnixEpoch : a.Progress.UnlockTime),
-            (AchievementSort.Unlocked, SortDirection.Ascending) => achievementsQuery.OrderBy(a =>
+            (AchievementSort.Unlocked, FASortDirection.Ascending) => achievementsQuery.OrderBy(a =>
                 a.Progress != null && a.Progress.Unlocked),
-            (AchievementSort.Unlocked, SortDirection.Descending) => achievementsQuery.OrderByDescending(a =>
+            (AchievementSort.Unlocked, FASortDirection.Descending) => achievementsQuery.OrderByDescending(a =>
                 a.Progress != null && a.Progress.Unlocked),
             _ => throw new ArgumentOutOfRangeException(nameof(Sort) + ", " + nameof(SortDirection), "Invalid value")
         };

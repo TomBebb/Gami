@@ -21,20 +21,20 @@
                     Command="{Binding ClearSearch}"
                     IsVisible="{Binding Search, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
 
-                <fa:SymbolIcon Symbol="Clear" />
+                <fa:FASymbolIcon Symbol="Clear" />
             </Button>
             <Button Grid.Column="1"
 
                     IsVisible="{Binding Search, Converter={x:Static StringConverters.IsNullOrEmpty}}">
 
-                <fa:SymbolIcon Symbol="Find" />
+                <fa:FASymbolIcon Symbol="Find" />
             </Button>
         </Grid>
         <SplitButton>
             <SplitButton.Content>
                 <StackPanel Orientation="Horizontal">
                     <Label>Refresh Library</Label>
-                    <fa:SymbolIcon Symbol="Refresh" />
+                    <fa:FASymbolIcon Symbol="Refresh" />
                 </StackPanel>
             </SplitButton.Content>
             <SplitButton.Flyout>
@@ -43,7 +43,7 @@
                     <fa:FAMenuFlyout.ItemTemplate>
                         <DataTemplate DataType="addons:AddonConfig">
                             <!-- ReSharper disable once Xaml.PossibleNullReferenceException -->
-                            <fa:MenuFlyoutItem Text="{Binding Name   }" CommandParameter="{Binding Key}"
+                            <fa:FAMenuFlyoutItem Text="{Binding Name   }" CommandParameter="{Binding Key}"
                                                Command="{Binding #View.((viewModels:LibraryViewModel)DataContext).RefreshGame }" />
                         </DataTemplate>
                     </fa:FAMenuFlyout.ItemTemplate>
